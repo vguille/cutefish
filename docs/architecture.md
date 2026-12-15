@@ -197,6 +197,18 @@ the clipboard and primary selection, and text input, which it relays to the
 input method the user picked in Settings. Three-finger swipes switch desks and
 open the overview.
 
+A text field that takes the focus from a touch on the screen brings up the
+shell's on-screen keyboard along the bottom of the primary output. Its window
+never takes the focus: characters are committed to the field as an input
+method's are, and Enter and Backspace are sent as keys. While it is up it
+reserves its height, so maximized windows end above it. The lock and login screens, which cover the shell, draw the same keys
+themselves when their password field is touched.
+
+A finger that comes onto the screen over its bottom edge and keeps going opens
+the overview, and one over a side edge goes to the desk on that side. In a
+toolkit window, a finger dragged over a view that scrolls scrolls it, and one
+that stays where it came down clicks the right button.
+
 ### Lock and login screen
 
 The lock screen and the login screen are drawn by the compositor itself;
@@ -227,8 +239,8 @@ interfaces.
 The menu bar with the application menus, the dock, the launchpad, Control
 Center and its status panels, notifications, the on-screen display, the
 clipboard picker, the screenshot interface, password prompts for networks and
-Bluetooth, not-responding sheets and the wallpaper are all part of the
-compositor, in `src/shell/`. There is no shell process.
+Bluetooth, not-responding sheets, the on-screen keyboard and the wallpaper are
+all part of the compositor, in `src/shell/`. There is no shell process.
 
 This costs something: a crash in the shell ends the session. In return the
 shell has no IPC round trips, it animates on the exact frame the compositor
